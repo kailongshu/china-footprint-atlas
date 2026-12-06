@@ -1,0 +1,27 @@
+# Python
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local SQLite database & uploaded media (backed up separately in production)
+backend/data/
+backend/uploads/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Local environment secrets
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

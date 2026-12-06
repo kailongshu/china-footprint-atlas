@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #07101d;
+    color: #e2efff;
+  }
+}
+
+@layer components {
+  /* True 4K supersampled photographic backdrop with balanced top/edge legibility veil */
+  .bg-misty-canvas {
+    background-color: #07101d;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(6, 15, 28, 0.42) 0%,
+        rgba(7, 18, 34, 0.14) 26%,
+        rgba(7, 18, 34, 0.16) 76%,
+        rgba(5, 13, 24, 0.4) 100%
+      ),
+      radial-gradient(
+        ellipse 88% 82% at 50% 48%,
+        rgba(7, 16, 29, 0.04) 0%,
+        rgba(6, 15, 28, 0.3) 100%
+      ),
+      var(--app-bg-image);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  /* Never put `transform` here — it must not override Tailwind translate-x / -translate-y utilities */
+  .glass-panel {
+    background: rgba(8, 18, 34, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    box-shadow: 0 8px 24px rgba(2, 10, 24, 0.28), inset 0 1px 0 rgba(224, 242, 254, 0.1);
+  }
+
+  .glass-subtle {
+    background: rgba(8, 18, 34, 0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(186, 230, 253, 0.18);
+  }
+}
+
+/* Custom sleek cool-blue scrollbars */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.3) transparent;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Static crisp halo (avoids continuous per-frame box-shadow repaint) */
+.animate-glow-sky {
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45), 0 0 26px rgba(34, 211, 238, 0.22);
+}
+
+/* Fix dark mode date/month input calendar icon color */
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='month']::-webkit-calendar-picker-indicator {
+  filter: invert(0.82) sepia(0.25) saturate(3) hue-rotate(175deg);
+  cursor: pointer;
+}
